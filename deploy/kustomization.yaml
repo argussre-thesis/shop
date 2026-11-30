@@ -14,10 +14,10 @@ resources:
 images:
   - name: shop-orders-service
     newName: ghcr.io/argussre-thesis/shop-orders-service
-    newTag: 024065b67bacb608ffa773db64f935d0fe814c22
+    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
   - name: shop-payment-service
     newName: ghcr.io/argussre-thesis/shop-payment-service
-    newTag: 024065b67bacb608ffa773db64f935d0fe814c22
+    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
   - name: shop-fraud-service
     newName: ghcr.io/argussre-thesis/shop-fraud-service
-    newTag: 024065b67bacb608ffa773db64f935d0fe814c22
+    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
