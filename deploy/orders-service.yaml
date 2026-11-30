@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: orders-service
   namespace: shop
+  labels:
+    app: orders-service
 spec:
   selector:
     app: orders-service

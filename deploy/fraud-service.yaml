@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: fraud-service
   namespace: shop
+  labels:
+    app: fraud-service
 spec:
   selector:
     app: fraud-service

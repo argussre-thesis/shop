@@ -9,15 +9,16 @@ resources:
   - fraud-service.yaml
   - payment-service.yaml
   - orders-service.yaml
+  - monitoring.yaml
   - loadtest
 # CI rolls out new tags with kubectl set image; these are the tags of the first deploy.
 images:
   - name: shop-orders-service
     newName: ghcr.io/argussre-thesis/shop-orders-service
-    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
+    newTag: 6593fe8c85ea0d6fea080f48a3eb7edcb6442aac
   - name: shop-payment-service
     newName: ghcr.io/argussre-thesis/shop-payment-service
-    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
+    newTag: 6593fe8c85ea0d6fea080f48a3eb7edcb6442aac
   - name: shop-fraud-service
     newName: ghcr.io/argussre-thesis/shop-fraud-service
-    newTag: daae2ecdccad004327eeef1b0dbe74901209ea94
+    newTag: 6593fe8c85ea0d6fea080f48a3eb7edcb6442aac

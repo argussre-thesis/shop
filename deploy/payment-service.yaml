@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: payment-service
   namespace: shop
+  labels:
+    app: payment-service
 spec:
   selector:
     app: payment-service
