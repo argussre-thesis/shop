@@ -1,0 +1,34 @@
+# Local run: docker compose up --build, then POST to http://localhost:8081/orders
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shop"]
+      interval: 2s
+      retries: 15
+
+  fraud-service:
+    build: services/fraud-service
+    ports: ["8083:8080"]
+
+  payment-service:
+    build: services/payment-service
+    environment:
+      DATABASE_URL: postgres://shop:shop@postgres:5432/shop
+      FRAUD_URL: http://fraud-service:8080
+    ports: ["8082:8080"]
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  orders-service:
+    build: services/orders-service
+    environment:
+      PAYMENT_URL: http://payment-service:8080
+    ports: ["8081:8080"]
