@@ -30,6 +30,16 @@ npm install
 npm run typecheck
 ```
 
+## Deploy (staging)
+
+Manifests are in `deploy/` (Kustomize):
+
+```sh
+kubectl apply -k deploy/
+```
+
+Images are tagged with the commit SHA. After the first deploy, CI rolls out new images on push to `main`.
+
 ## Load
 
-`deploy/loadtest/orders.js` is a k6 script that sends steady order traffic (`ORDERS_URL`, `RATE`, `DURATION`).
+`deploy/loadtest/` runs k6 in the `loadtest` namespace with steady order traffic (`orders.js`; `ORDERS_URL`, `RATE`, `DURATION`).
