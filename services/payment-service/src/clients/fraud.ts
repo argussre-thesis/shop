@@ -1,7 +1,7 @@
 import client from "prom-client";
 import { config } from "../config.ts";
 
-const TIMEOUT_MS = 2000;
+const TIMEOUT_MS = 150;
 
 const requests = new client.Counter({
   name: "fraud_client_requests_total",
