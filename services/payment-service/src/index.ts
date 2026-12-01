@@ -19,8 +19,6 @@ try {
   process.exit(1);
 }
 
-const recentPayments = new Map<string, { amount: number; score: number; at: number; request: unknown }>();
-
 const app = express();
 app.use(express.json());
 
@@ -46,10 +44,6 @@ app.post("/payments", async (req, res) => {
     res.status(400).json({ error: "orderId and amount are required" });
     return;
   }
-  if (recentPayments.has(orderId)) {
-    res.status(200).json({ orderId, status: "captured" });
-    return;
-  }
 
   let score: number;
   try {
@@ -68,7 +62,6 @@ app.post("/payments", async (req, res) => {
     return;
   }
 
-  recentPayments.set(orderId, { amount, score, at: Date.now(), request: req });
   log("info", "payment captured", { orderId, amount });
   res.status(201).json({ orderId, status: "captured" });
 });
