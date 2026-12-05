@@ -8,6 +8,8 @@ Checkout backend: orders, payments and fraud scoring.
 | `payment-service` | `POST /payments` | fraud-service, Postgres |
 | `fraud-service` | `POST /score` | none |
 
+`POST /orders` takes `{ items, amount, customerNote }`. `POST /payments` and `POST /score` take `{ orderId, amount }`.
+
 Every service also exposes `GET /healthz`, `GET /ready` and `GET /metrics` (Prometheus), and logs JSON lines to stdout.
 
 ## Run locally
