@@ -28,7 +28,7 @@ app.post("/score", async (req, res) => {
   await sleep(150 + Math.random() * 100);
   const score = Math.min(1, amount / 5000 + Math.random() * 0.2);
 
-  res.json({ orderId, score });
+  res.json({ orderId, score: Math.round(score * 1000) / 1000 });
 });
 
 const server = app.listen(port, () => {
